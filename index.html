@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Proposal ♥</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+    body {
+      background-color: #050508;
+      background-image: 
+        radial-gradient(3px 3px at 20px 30px, #ffb3da, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 40px 70px, #ff1a8c, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 90px 40px, #ff66b2, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 130px 80px, #ff3399, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 200px 30px, #ff1a8c, rgba(0,0,0,0)),
+        radial-gradient(3px 3px at 250px 150px, #ffe6f2, rgba(0,0,0,0)),
+        radial-gradient(4px 4px at 300px 60px, #ff66b2, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 280px 180px;
+      animation: glowingStars 2.5s infinite alternate ease-in-out;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    @keyframes glowingStars {
+      0% {
+        opacity: 0.6;
+        filter: drop-shadow(0 0 2px #ff4081);
+      }
+      100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #ff80bf) drop-shadow(0 0 14px #ff1a8c);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 32px;
+      box-shadow: 0 0 40px rgba(255, 64, 129, 0.35);
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      padding: 35px 22px;
+      box-sizing: border-box;
+      position: relative;
+      border: 1px solid rgba(255, 182, 193, 0.6);
+      transition: all 0.4s ease;
+    }
+
+    .card.hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    .subtitle-top {
+      color: #e91e63;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .illustration-box {
+      position: relative;
+      width: 160px;
+      height: 130px;
+      margin: 0 auto 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      top: 0;
+      right: -5px;
+      background: #ffffff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #e91e63;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+      border: 1px solid #f8bbd0;
+      font-style: italic;
+      z-index: 2;
+    }
+
+    .proposal-tag {
+      color: #c2185b;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #2c2c2c;
+      margin: 5px 0 12px;
+      line-height: 1.25;
+    }
+
+    p.description {
+      color: #757575;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-yes {
+      background: #ff4081;
+      color: white;
+      box-shadow: 0 6px 18px rgba(255, 64, 129, 0.35);
+    }
+
+    .btn-yes:hover {
+      background: #e91e63;
+    }
+
+    .btn-no {
+      background: #ffffff;
+      color: #616161;
+      border: 1px solid #e0e0e0;
+    }
+
+    .footer-note {
+      color: #bdbdbd;
+      font-size: 11px;
+      margin-top: 20px;
+    }
+
+    input[type="text"], input[type="datetime-local"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid #f8bbd0;
+      background: #fcf4f7;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      font-size: 14px;
+      outline: none;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    /* Horizontal Options Grid */
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      background: #fff5f8;
+      padding: 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid #f8bbd0;
+    }
+
+    .checkbox-group label {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 18px;
+      border: 1px solid #f8bbd0;
+      color: #424242;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .checkbox-group input {
+      margin-right: 6px;
+      accent-color: #ff4081;
+      width: 14px;
+      height: 14px;
+    }
+
+    .chip-icon {
+      width: 18px;
+      height: 18px;
+      margin-right: 6px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .animated-heart {
+      transform-origin: center;
+      animation: pulseHeart 1.5s infinite ease-in-out;
+    }
+    
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="card" id="page1">
+    <div class="subtitle-top">♥ ONE IMPORTANT QUESTION ♥</div>
+    
+    <div class="illustration-box">
+      <div class="speech-bubble">pretty please?</div>
+      <svg width="140" height="120" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="25,45 28,53 36,53 30,58 32,66 25,61 18,66 20,58 14,53 22,53" fill="#ff4081"/>
+        <path d="M 60,110 C 60,85 140,85 140,110 L 150,145 C 150,155 50,155 50,145 Z" fill="#7e57c2"/>
+        <path d="M 85,110 L 85,145 M 115,110 L 115,145" stroke="#5e35b1" stroke-width="3"/>
+        <circle cx="100" cy="75" r="32" fill="#ffcc80"/>
+        <path d="M 68,70 C 68,48 132,48 132,70 C 120,55 80,55 68,70 Z" fill="#3f51b5"/>
+        <circle cx="86" cy="75" r="8" fill="#ffffff"/>
+        <circle cx="86" cy="75" r="5" fill="#212121"/>
+        <circle cx="84" cy="73" r="2" fill="#ffffff"/>
+        <circle cx="114" cy="75" r="8" fill="#ffffff"/>
+        <circle cx="114" cy="75" r="5" fill="#212121"/>
+        <circle cx="112" cy="73" r="2" fill="#ffffff"/>
+        <ellipse cx="78" cy="84" rx="5" ry="3" fill="#ff80ab" opacity="0.6"/>
+        <ellipse cx="122" cy="84" rx="5" ry="3" fill="#ff80ab" opacity="0.6"/>
+        <path d="M 92,88 Q 100,94 108,88" stroke="#212121" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="100" cy="108" rx="10" ry="7" fill="#ffcc80"/>
+      </svg>
+    </div>
+
+    <div class="proposal-tag">I HAVE A PROPOSAL</div>
+    <h1>Will you go on a date with me?</h1>
+    <p class="description">There's coffee, good conversation, and possibly dessert involved.</p>
+
+    <div class="btn-container">
+      <button class="btn-yes" onclick="goToPage(2)">Yes, I will ♥</button>
+      <button id="noBtn" class="btn-no" ontouchstart="moveBtn(event)" onmouseover="moveBtn(event)" onclick="showSadPage()">No</button>
+    </div>
+
+    <div class="footer-note">Choose wisely....</div>
+  </div>
+
+  <!-- SAD PAGE -->
+  <div class="card hidden" id="pageSad">
+    <div class="illustration-box">
+      <svg width="120" height="110" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="75" r="32" fill="#ffcc80"/>
+        <path d="M 68,70 C 68,48 132,48 132,70 C 120,55 80,55 68,70 Z" fill="#3f51b5"/>
+        <ellipse cx="86" cy="75" rx="4" ry="6" fill="#212121"/>
+        <ellipse cx="114" cy="75" rx="4" ry="6" fill="#212121"/>
+        <path d="M 118,80 Q 120,90 118,95 C 115,95 115,90 118,80 Z" fill="#29b6f6"/>
+        <path d="M 90,92 Q 100,84 110,92" stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>Are you really sure...? 🥺</h1>
+    <p class="description">Please think about it one more time!</p>
+    <button class="btn-yes" onclick="resetSad()">Try again 🔄</button>
+  </div>
+
+  <!-- PAGE 2: NAME -->
+  <div class="card hidden" id="page2">
+    <div class="proposal-tag">STEP 1</div>
+    <h1>May I have your name? ✨</h1>
+    <p class="description">Let me know who is making my day special!</p>
+    <input type="text" id="userName" placeholder="Enter your name..." required>
+    <button class="btn-yes" style="width:100%;" onclick="saveNameAndNext()">Next Step ➡️</button>
+  </div>
+
+  <!-- PAGE 3: FOOD -->
+  <div class="card hidden" id="page3">
+    <div class="proposal-tag">STEP 2</div>
+    <h1>What should we eat? 🍕</h1>
+    <p class="description">Select as many options as you like!</p>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="food" value="Pizza 🍕"> Pizza 🍕</label>
+      <label><input type="checkbox" name="food" value="Burger 🍔"> Burger 🍔</label>
+      <label><input type="checkbox" name="food" value="Sushi 🍱"> Sushi 🍱</label>
+      <label><input type="checkbox" name="food" value="Pasta 🍝"> Pasta 🍝</label>
+      <label><input type="checkbox" name="food" value="Tacos 🌮"> Tacos 🌮</label>
+      <label><input type="checkbox" name="food" value="Shawarma 🌯"> Shawarma 🌯</label>
+      <label><input type="checkbox" name="food" value="Steak 🥩"> Steak 🥩</label>
+      <label><input type="checkbox" name="food" value="Fried Chicken 🍗"> Chicken 🍗</label>
+      <label><input type="checkbox" name="food" value="Seafood 🍤"> Seafood 🍤</label>
+    </div>
+    <button class="btn-yes" style="width:100%;" onclick="goToPage(4)">Next Step ➡️</button>
+  </div>
+
+  <!-- PAGE 4: DRESS CODE -->
+  <div class="card hidden" id="page4">
+    <div class="proposal-tag">STEP 3</div>
+    <h1>Dress Code & Style 👔✨</h1>
+    <p class="description">How should we dress for our date?</p>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="dresscode" value="Old Money 💼"> Old Money 💼</label>
+      <label><input type="checkbox" name="dresscode" value="Casual Chic 👟"> Casual Chic 👟</label>
+      <label><input type="checkbox" name="dresscode" value="Elegant Evening 👗"> Elegant Evening 👗</label>
+      <label><input type="checkbox" name="dresscode" value="Streetwear 🧢"> Streetwear 🧢</label>
+      <label><input type="checkbox" name="dresscode" value="Cozy & Comfy ☕"> Cozy & Comfy ☕</label>
+    </div>
+    <button class="btn-yes" style="width:100%;" onclick="goToPage(5)">Next Step ➡️</button>
+  </div>
+
+  <!-- PAGE 5: DESSERT & ACTIVITIES -->
+  <div class="card hidden" id="page5">
+    <div class="proposal-tag">STEP 4</div>
+    <h1>Activities & Dessert ☕</h1>
+    <p class="description">What sounds fun to you?</p>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="activity" value="Chess ♟️">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#fce4ec" stroke="#e91e63" stroke-width="1.5"/>
+          <rect x="4" y="4" width="4" height="4" fill="#880e4f"/>
+          <rect x="12" y="4" width="4" height="4" fill="#880e4f"/>
+          <rect x="8" y="8" width="4" height="4" fill="#880e4f"/>
+          <rect x="16" y="8" width="4" height="4" fill="#880e4f"/>
+          <rect x="4" y="12" width="4" height="4" fill="#880e4f"/>
+          <rect x="12" y="12" width="4" height="4" fill="#880e4f"/>
+          <rect x="8" y="16" width="4" height="4" fill="#880e4f"/>
+          <rect x="16" y="16" width="4" height="4" fill="#880e4f"/>
+          <circle cx="12" cy="11" r="3" fill="#ff4081" stroke="#fff" stroke-width="1"/>
+        </svg>
+        Chess (الشطرنج)
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Billiards 🎱">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#1b5e20"/>
+          <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
+          <text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#111">8</text>
+          <line x1="2" y1="22" x2="8" y2="16" stroke="#d7ccc8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Billiards (البلياردو)
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Coffee & Cake ☕🍰">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="9" width="12" height="9" rx="2" fill="#8d6e63"/>
+          <path d="M16 11h2.5a2 2 0 0 1 0 4H16" fill="none" stroke="#8d6e63" stroke-width="2"/>
+          <path d="M8 6q1-2 0-4M12 6q1-2 0-4" fill="none" stroke="#ff80ab" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Coffee & Cake
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Ice Cream 🍦">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="7,11 17,11 12,23" fill="#e6a15c"/>
+          <circle cx="12" cy="8" r="5.5" fill="#ff80ab"/>
+        </svg>
+        Ice Cream
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Waffles 🧇">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="16" rx="4" fill="#ffb74d" stroke="#ef6c00" stroke-width="1.5"/>
+          <line x1="8" y1="4" x2="8" y2="20" stroke="#ef6c00" stroke-width="1.2"/>
+          <line x1="16" y1="4" x2="16" y2="20" stroke="#ef6c00" stroke-width="1.2"/>
+          <line x1="3" y1="10" x2="21" y2="10" stroke="#ef6c00" stroke-width="1.2"/>
+          <line x1="3" y1="15" x2="21" y2="15" stroke="#ef6c00" stroke-width="1.2"/>
+        </svg>
+        Waffles
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Sunset Walk 🌅">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17h16M12 6v3M6.5 11.5l2 1.5M17.5 11.5l-2 1.5" stroke="#ff7043" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 17a5 5 0 0 1 10 0" fill="#ffab91"/>
+        </svg>
+        Sunset Walk
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Movie Night 🎬">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="5" width="18" height="14" rx="2" fill="#37474f"/>
+          <polygon points="10,9 16,12 10,15" fill="#ff4081"/>
+        </svg>
+        Movie
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Bowling 🎳">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="14" r="6" fill="#212121"/>
+          <circle cx="9" cy="12" r="1" fill="#fff"/>
+          <circle cx="11.5" cy="12" r="1" fill="#fff"/>
+          <circle cx="10.5" cy="14.5" r="1" fill="#fff"/>
+          <rect x="17" y="5" width="4" height="13" rx="2" fill="#f5f5f5" stroke="#e53935" stroke-width="1.2"/>
+        </svg>
+        Bowling
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Arcade 🎮">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="7" width="20" height="11" rx="5" fill="#5c6bc0"/>
+          <path d="M7 12.5h3M8.5 11v3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="16" cy="11.5" r="1.3" fill="#ff4081"/>
+          <circle cx="18.2" cy="13.5" r="1.3" fill="#ffeb3b"/>
+        </svg>
+        Arcade
+      </label>
+
+      <label><input type="checkbox" name="activity" value="Art Gallery 🎨">
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.5-1 2.5-2.2 0-.9-.4-1.6-.9-2.2.7-.4 1.9-.6 3.4-.6 2.2 0 3-1.4 3-3.5C21 7.2 17 3 12 3z" fill="#f8bbd0" stroke="#c2185b" stroke-width="1.5"/>
+          <circle cx="8.5" cy="11" r="1.4" fill="#e91e63"/>
+          <circle cx="12" cy="8" r="1.4" fill="#3f51b5"/>
+          <circle cx="15.5" cy="10.5" r="1.4" fill="#ffb300"/>
+        </svg>
+        Art Gallery
+      </label>
+    </div>
+    <button class="btn-yes" style="width:100%;" onclick="goToPage(6)">Next Step ➡️</button>
+  </div>
+
+  <!-- PAGE 6: DATE AND TIME PICKER -->
+  <div class="card hidden" id="page6">
+    <div class="proposal-tag">FINAL STEP</div>
+    <h1>Select Date & Time 📅</h1>
+    <p class="description">Pick a suitable day and time for our date!</p>
+    
+    <input type="datetime-local" id="dateTimeInput" required>
+
+    <button class="btn-yes" style="width:100%;" onclick="sendTelegram()">Confirm Proposal 💌</button>
+  </div>
+
+  <!-- PAGE 7: SUCCESS -->
+  <div class="card hidden" id="page7">
+    <div class="illustration-box">
+      <svg width="100" height="100" viewBox="0 0 100 100" class="animated-heart">
+        <path d="M 50 88 C 20 60 5 40 18 20 C 28 5 45 12 50 25 C 55 12 72 5 82 20 C 95 40 80 60 50 88 Z" fill="#ff4081"/>
+      </svg>
+    </div>
+    <div class="proposal-tag">WOOHOO!</div>
+    <h1>It's a Date! 🎉❤️</h1>
+    <p class="description" id="successMsg">Can't wait to see you!</p>
+  </div>
+
+  <script>
+    const TOKEN = '8775766778:AAFVxthP8wx79bp07iBNYS-0qzriGXkDMbY';
+    const CHAT_ID = '2089226237';
+
+    let visitorName = "";
+
+    function goToPage(pageNum) {
+      document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+      const targetCard = document.getElementById('page' + pageNum);
+      if (targetCard) {
+        targetCard.classList.remove('hidden');
+      }
+    }
+
+    function saveNameAndNext() {
+      const nameInput = document.getElementById('userName').value.trim();
+      if (!nameInput) {
+        alert('Please enter your name first ✨');
+        return;
+      }
+      visitorName = nameInput;
+      goToPage(3);
+    }
+
+    function moveBtn(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById('noBtn');
+      const maxX = window.innerWidth - btn.offsetWidth - 20;
+      const maxY = window.innerHeight - btn.offsetHeight - 20;
+      
+      const x = Math.max(10, Math.random() * maxX);
+      const y = Math.max(10, Math.random() * maxY);
+      
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+      btn.style.zIndex = '999';
+    }
+
+    function showSadPage() {
+      goToPage('Sad');
+    }
+
+    function resetSad() {
+      goToPage(1);
+      const btn = document.getElementById('noBtn');
+      btn.style.position = 'relative';
+      btn.style.left = 'auto';
+      btn.style.top = 'auto';
+    }
+
+    function sendTelegram() {
+      const datetime = document.getElementById('dateTimeInput').value;
+
+      if (!datetime) {
+        alert('Please pick a date and time 📅');
+        return;
+      }
+
+      const formattedDateTime = new Date(datetime).toLocaleString();
+
+      const foods = Array.from(document.querySelectorAll('input[name="food"]:checked')).map(c => c.value);
+      const dresscodes = Array.from(document.querySelectorAll('input[name="dresscode"]:checked')).map(c => c.value);
+      const activities = Array.from(document.querySelectorAll('input[name="activity"]:checked')).map(c => c.value);
+
+      const text = `🎉 *New Date Invitation Response!*\n\n` +
+                   `👤 *Name:* ${visitorName}\n` +
+                   `📅 *Date & Time:* ${formattedDateTime}\n\n` +
+                   `🍕 *Preferred Food:*\n${foods.length ? '- ' + foods.join('\n- ') : 'None'}\n\n` +
+                   `👔 *Dress Code:*\n${dresscodes.length ? '- ' + dresscodes.join('\n- ') : 'None'}\n\n` +
+                   `☕ *Activity:*\n${activities.length ? '- ' + activities.join('\n- ') : 'None'}`;
+
+      fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'Markdown' })
+      }).then(() => {
+        document.getElementById('successMsg').innerText = `Thank you, ${visitorName}! So excited for our date on ${formattedDateTime} ❤️`;
+        goToPage(7);
+      }).catch(() => {
+        alert('An error occurred while sending. Please try again!');
+      });
+    }
+  </script>
+</body>
+</html>
